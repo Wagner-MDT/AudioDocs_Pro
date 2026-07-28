@@ -1,0 +1,8 @@
+customtkinter
+PyMuPDF
+pdfplumber
+python-docx
+edge-tts
+pydub
+pyinstaller
+darkdetect

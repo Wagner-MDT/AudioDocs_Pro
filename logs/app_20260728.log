@@ -1,0 +1,43 @@
+2026-07-28 01:02:29,914 - AudioDocsPro - INFO - Inicializando AudioDocs Pro...
+2026-07-28 01:03:07,901 - AudioDocsPro - INFO - Extraindo texto do PDF: C:/Users/SILVA/Downloads/LINUX.pdf
+2026-07-28 01:03:08,030 - AudioDocsPro - INFO - Iniciando conversão para C:/Users/SILVA/Downloads\LINUX_audio.mp3 com a voz pt-BR-AntonioNeural
+2026-07-28 01:17:21,241 - AudioDocsPro - ERROR - Erro ao juntar áudios. FFMPEG está instalado? Erro: [WinError 2] O sistema não pode encontrar o arquivo especificado
+2026-07-28 01:17:21,241 - AudioDocsPro - ERROR - Erro durante conversão TTS: Falha ao processar arquivo final. Verifique a instalação do FFMPEG.
+2026-07-28 01:17:21,271 - AudioDocsPro - ERROR - Erro no pipeline de conversão.
+Traceback (most recent call last):
+  File "C:\Users\SILVA\Documents\APLICATIVO\AudioDocs_Pro\project\services\tts_service.py", line 70, in _merge_audios
+    audio = AudioSegment.from_mp3(file)
+  File "C:\Users\SILVA\PyCharmMiscProject\.venv\lib\site-packages\pydub\audio_segment.py", line 796, in from_mp3
+    return cls.from_file(file, 'mp3', parameters=parameters)
+  File "C:\Users\SILVA\PyCharmMiscProject\.venv\lib\site-packages\pydub\audio_segment.py", line 728, in from_file
+    info = mediainfo_json(orig_file, read_ahead_limit=read_ahead_limit)
+  File "C:\Users\SILVA\PyCharmMiscProject\.venv\lib\site-packages\pydub\utils.py", line 274, in mediainfo_json
+    res = Popen(command, stdin=stdin_parameter, stdout=PIPE, stderr=PIPE)
+  File "C:\Program Files (x86)\Microsoft Visual Studio\Shared\Python39_64\lib\subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files (x86)\Microsoft Visual Studio\Shared\Python39_64\lib\subprocess.py", line 1420, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+FileNotFoundError: [WinError 2] O sistema não pode encontrar o arquivo especificado
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\SILVA\Documents\APLICATIVO\AudioDocs_Pro\project\controllers\main_controller.py", line 71, in _run_conversion_pipeline
+    asyncio.run(self.tts_service.convert_text_to_audio(
+  File "C:\Program Files (x86)\Microsoft Visual Studio\Shared\Python39_64\lib\asyncio\runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "C:\Program Files (x86)\Microsoft Visual Studio\Shared\Python39_64\lib\asyncio\base_events.py", line 647, in run_until_complete
+    return future.result()
+  File "C:\Users\SILVA\Documents\APLICATIVO\AudioDocs_Pro\project\services\tts_service.py", line 59, in convert_text_to_audio
+    raise e
+  File "C:\Users\SILVA\Documents\APLICATIVO\AudioDocs_Pro\project\services\tts_service.py", line 54, in convert_text_to_audio
+    self._merge_audios(temp_files, output_file)
+  File "C:\Users\SILVA\Documents\APLICATIVO\AudioDocs_Pro\project\services\tts_service.py", line 76, in _merge_audios
+    raise RuntimeError("Falha ao processar arquivo final. Verifique a instalação do FFMPEG.")
+RuntimeError: Falha ao processar arquivo final. Verifique a instalação do FFMPEG.
+2026-07-28 01:25:09,706 - AudioDocsPro - INFO - Inicializando AudioDocs Pro...
+2026-07-28 01:26:18,025 - AudioDocsPro - INFO - Extraindo texto do PDF: C:/Users/SILVA/Downloads/Certidão Unificada.pdf
+2026-07-28 01:26:18,100 - AudioDocsPro - INFO - Iniciando conversão para C:/Users/SILVA/Downloads\Certidão Unificada_audio.mp3 com a voz pt-BR-AntonioNeural
+2026-07-28 01:27:21,783 - AudioDocsPro - INFO - Conversão concluída com sucesso.
+2026-07-28 01:27:21,800 - AudioDocsPro - INFO - Histórico salvo para Certidão Unificada
+2026-07-28 11:24:54,100 - AudioDocsPro - INFO - Inicializando AudioDocs Pro...
